@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <style>
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f4f4;
+    text-align: center;
+}
+
+h1{
+    color: #333;
+}
+
+input{
+    width: 80%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus{
+    border-color: #007bff;
+    background-color: #fff;
+    transform: scale(1.03);
+}
+
+button{
+    padding: 10px 20px;
+    margin: 10px 5px;
+    border-radius: 8px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover{
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+hr{
+    width: 80%;
+    border: 1px solid #ddd;
+}
+
+.container{
+    background: white;
+    padding: 20px;
+    margin: 30px auto;
+    width: 50%;
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+     </style>
+
+    <title>Document</title>
+</head>
+<body>
+   <body>
+    <div class="container">
+        <h1>C R U D S</h1>
+       <input onkeyup="getTotal()" id="title" type="text" placeholder="Title">
+       <input onkeyup="getTotal()" id="price" type="text" placeholder="Price">
+        <input onkeyup="getTotal()" id="tasx" type="text" placeholder="Tax">
+        <input onkeyup="getTotal()" id="ads" type="text" placeholder="Ads">
+        <input onkeyup="getTotal()" id="discount" type="text" placeholder="Discount">
+  <input id="count" type="text" placeholder="Count">
+        <h1 id="toatal">Total:</h1>
+        <hr>
+<input id="category" type="text" placeholder="Category"><br>
+<button id="btn_create">Create</button>
+<hr>
+<input id="search" type="search" placeholder="Search"><br>
+<button id="btn_t">Search by Title</button>
+<button id="btn_c">Search by Category</button>
+
+<table border="3">
+    <thead>
+       <tr>
+          <th>ID</th>
+        <th>Title</th>
+        <th>Price</th>
+        <th>Tax</th>
+        <th>Ads</th>
+
+        <th>Discount</th>
+         <th>Total</th>
+        <th>Category</th>
+         <th>actions</th>
+       </tr>
+    </thead>
+    <tbody id="tbody">
+        
+    </tbody>
+</table>
+    </div>
+    <script>
+   let title = document.getElementById("title")
+let price = document.getElementById("price")
+let tasx = document.getElementById("tasx")
+let ads = document.getElementById("ads")
+let discount = document.getElementById("discount")
+let count = document.getElementById("count")
+let toatal = document.getElementById("toatal")
+let category = document.getElementById("category")
+let create = document.getElementById("btn_create")
+
+
+
+
+function getTotal() {
+    if (price.value != "") {
+        let result = (+price.value + +tasx.value + +ads.value - +discount.value)
+        toatal.innerHTML = result
+
+    } else {
+        toatal.innerHTML = ""
+      
+    }
+}
+
+let arr_product;
+if(localStorage.new_products !=null){
+     arr_product=JSON.parse(localStorage.getItem("new_products")) 
+}
+else{
+    arr_product=[]
+}
+create.onclick = function() {
+    let products = {
+        title: title.value,
+        price: price.value,
+        tasx: tasx.value,
+        ads: ads.value,
+        dis: discount.value,
+        count: count.value,
+        toatal: toatal.innerHTML,
+        category: category.value
+    }
+    arr_product.push(products)
+    localStorage.setItem("new_products", JSON.stringify(arr_product))
+    
+  
+ 
+   showsss()
+}
+ 
+function showsss(){
+    let table=''
+for(let x=0;x<arr_product.length;x++){
+    table+=`<tbody>
+        <tr>
+           <td>${x}</td> 
+            <td>${arr_product[x].title}</td>
+            <td>${arr_product[x].price}</td>
+            <td>${arr_product[x].tasx}</td>
+            <td>${arr_product[x].ads}</td>
+            <td>${arr_product[x].dis}</td>
+            <td>${arr_product[x].toatal}</td>
+            <td>${arr_product[x].category}</td>
+             <td> <button id="delete"  onclick="del(${x})">Delete</button></td>
+            </tr>
+        </tbody>`
+}
+
+
+    document.getElementById('tbody').innerHTML=table
+}showsss()
+
+ function del(x){
+arr_product.splice(x,1)
+localStorage.new_products=JSON.stringify(arr_product)
+showsss()
+ }
+</script>
+</body>
+</body>
+</html>

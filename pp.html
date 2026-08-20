@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+ <h2>C R U D S</h2>
+ <input type="text "  id="title" placeholder=" title ">
+ <hr>
+  <input    id="price" onkeyup="getToatal()" type="number" name="price "   placeholder="price " >
+                <input   id="task" onkeyup="getToatal()"   type="number" name="tasx"   placeholder="tasx ">
+                <input   id="ads"onkeyup="getToatal()"  type="number" name="ads"   placeholder="ads " >
+                <input     id="discount"onkeyup="getToatal()" type="number" name=""   placeholder="discouunt ">
+                <small    id="total"  ></small>
+                <hr>
+                 <input id="count" type="number " name="count "   placeholder="count " class="count">
+                 <hr>
+                 <input  id="category" type="text"  name="category "  placeholder="category " class="category">
+                 <hr>
+                 <button id="create">create</button>
+                 <input id="search" type="search" placeholder="search">
+                 <hr>
+      <button id="searchtitle">Search By Title</button>
+      <button id="searchcategory">search by category</button>
+      <hr>
+ <script>
+ let title=document.getElementById('title')
+let price=document.getElementById('price')
+let task=document.getElementById('task')
+let ads=document.getElementById('ads')
+let discount=document.getElementById('discount')
+let total=document.getElementById('total')
+let submit=document.getElementById('submit')
+let count=document.getElementById('count')
+let category=document.getElementById('category')
+let search=document.getElementById('search')
+function getTotal(){
+let sum=+price.value+ +task.value + +ads.value - +discount.value
+total.innerHTML=sum
+}
+
+
+
+
+ 
+</script>
+</body>
+</html>
